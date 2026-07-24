@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxCoach AI | High-Fidelity Communication Analytics</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <style>
+        /* Modern Font Assignments */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .font-sans {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Pure Black & Gold Glassmorphic Containers */
+        .glassmorphic-card {
+            background: rgba(15, 15, 20, 0.75);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.9), 0 0 25px rgba(217, 119, 6, 0.1), inset 0 1px 1px rgba(254, 240, 138, 0.2);
+        }
+
+        /* Gold Gradient Text Utility */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef08a 25%, #f59e0b 60%, #d97706 85%, #78350f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Liquid Gloss Gold Primary Button */
+        .liquid-gloss-gold-primary {
+            background: linear-gradient(180deg, #fef08a 0%, #f59e0b 45%, #d97706 80%, #92400e 100%);
+            border: 1px solid rgba(254, 240, 138, 0.8);
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(0, 0, 0, 0.4), 0 10px 25px -4px rgba(245, 158, 11, 0.4);
+            backdrop-filter: blur(16px);
+            color: #030712;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .liquid-gloss-gold-primary:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ffffff 0%, #fbbf24 45%, #eab308 80%, #b45309 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.9), inset 0 -3px 6px rgba(0, 0, 0, 0.3), 0 14px 30px -4px rgba(245, 158, 11, 0.6);
+        }
+
+        /* Liquid Gloss Dark Obsidian & Gold Secondary Button */
+        .liquid-gloss-gold-secondary {
+            background: linear-gradient(180deg, rgba(30, 27, 22, 0.95) 0%, rgba(15, 13, 10, 0.98) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            box-shadow: inset 0 2px 2px rgba(254, 240, 138, 0.2), inset 0 -2px 4px rgba(0, 0, 0, 0.8), 0 8px 20px -4px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(16px);
+            color: #fef08a;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .liquid-gloss-gold-secondary:hover:not(:disabled) {
+            background: linear-gradient(180deg, rgba(45, 38, 28, 0.95) 0%, rgba(20, 17, 12, 0.98) 100%);
+            border-color: rgba(251, 191, 36, 0.7);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: inset 0 2px 4px rgba(254, 240, 138, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.6), 0 12px 25px -4px rgba(245, 158, 11, 0.25);
+            color: #ffffff;
+        }
+
+        /* Ambient Floating Gold Liquid Blobs */
+        .gold-liquid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            animation: float-gold-liquid 14s infinite alternate ease-in-out;
+        }
+        @keyframes float-gold-liquid {
+            0% { transform: translateY(0px) scale(1) rotate(0deg); }
+            50% { transform: translateY(40px) scale(1.15) rotate(180deg); }
+            100% { transform: translateY(-30px) scale(0.85) rotate(360deg); }
+        }
+
+        /* Skeleton Loading Shimmer */
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, rgba(245,158,11,0.05) 25%, rgba(245,158,11,0.18) 50%, rgba(245,158,11,0.05) 75%);
+            background-size: 200% 100%;
+            animation: loading-shimmer 1.6s infinite linear;
+        }
+        @keyframes loading-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Base Dynamic Loading Overlay */
+        #loadingScreen {
+            background: rgba(3, 7, 18, 0.97);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
+        }
+    </style>
+</head>
+<body class="text-amber-100 min-h-screen flex flex-col justify-between tracking-wide relative bg-slate-950 antialiased selection:bg-amber-500/20 selection:text-amber-300">
+
+    <div class="gold-liquid-blob w-[550px] h-[550px] bg-gradient-to-tr from-amber-600/20 to-yellow-500/10 -top-40 -left-20 pointer-events-none"></div>
+    <div class="gold-liquid-blob w-[650px] h-[650px] bg-gradient-to-tr from-yellow-600/15 to-amber-700/20 top-1/3 -right-40 pointer-events-none" style="animation-delay: -5s;"></div>
+    <div class="gold-liquid-blob w-[500px] h-[500px] bg-gradient-to-tr from-amber-500/15 to-yellow-400/10 bottom-10 left-1/4 pointer-events-none" style="animation-delay: -9s;"></div>
+
+    <div id="loadingScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 text-center">
+        <div id="loadingPatternContainer" class="flex flex-col items-center justify-center"></div>
+        <p id="loadingPatternCaption" class="mt-6 text-xs font-sans tracking-[0.25em] text-amber-400/90 uppercase font-bold">Initializing VoxCoach AI Engine...</p>
+    </div>
+
+    <div id="fillerPopover" class="hidden absolute p-4 rounded-2xl border border-amber-500/40 bg-slate-900/95 backdrop-blur-2xl shadow-2xl shadow-amber-950/80 max-w-xs z-50 text-xs text-amber-100/90 leading-relaxed font-sans transition-all duration-300">
+        <div class="font-display font-bold text-amber-400 mb-1 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            VoxCoach Pro Tip:
+        </div>
+        <p id="popoverAlternativeText" class="mb-2 text-amber-200/90 font-sans"></p>
+        <span class="text-[11px] text-amber-400/80 font-sans font-medium block border-t border-amber-500/20 pt-1.5 mt-1.5">Alternative transitional phrases optimized for the US track environment.</span>
+    </div>
+
+    <header class="border-b border-amber-500/20 bg-slate-950/90 text-white backdrop-blur-md px-8 py-4 flex items-center justify-between sticky top-0 z-50 shadow-2xl shadow-black/80">
+        <div class="flex items-center space-x-3.5">
+            <div class="w-10 h-10 rounded-xl liquid-gloss-gold-primary flex items-center justify-center font-display font-black text-slate-950 text-lg">V</div>
+            <div class="flex flex-col">
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-xl font-display font-black tracking-tight gold-gradient-text uppercase">VoxCoach</span>
+                    <span class="text-xs font-display font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">AI</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8 text-xs font-display font-bold uppercase tracking-widest text-amber-200/70">
+            <a href="#aboutSection" class="hover:text-amber-400 transition-colors">Overview</a>
+            <a href="#featuresSection" class="hover:text-amber-400 transition-colors">Features</a>
+            <a href="#simulatorWorkspace" class="hover:text-amber-400 transition-colors">Simulator Workspace</a>
+        </nav>
+
+        <div id="authNavControls" class="flex items-center space-x-3">
+            <div id="unauthNav" class="flex items-center space-x-2">
+                <button onclick="openAuthModal('signin')" class="px-4 py-2 rounded-full text-xs font-display font-bold text-amber-200 hover:text-white border border-amber-500/30 hover:border-amber-400 transition-all">
+                    Sign In
+                </button>
+                <button onclick="openAuthModal('signup')" class="liquid-gloss-gold-primary px-4 py-2 rounded-full text-xs font-display font-extrabold transition-all">
+                    Sign Up
+                </button>
+            </div>
+
+            <div id="userNav" class="hidden flex items-center space-x-3">
+                <div class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 font-sans">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="navUsername">User</span>
+                </div>
+                <button onclick="handleSignOut()" class="px-3 py-1.5 rounded-full text-xs font-sans font-bold text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition-all">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="aboutSection" class="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-20 flex flex-col items-center text-center">
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-sans font-bold uppercase tracking-wider mb-8 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>AI-Powered Communication Diagnostics Engine</span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-black text-white tracking-tight leading-tight max-w-5xl mb-6">
+            Master Every Interview With <br/>
+            <span class="gold-gradient-text">Real-Time AI Voice Analytics</span>
+        </h1>
+
+        <p class="text-amber-100/80 text-base md:text-lg max-w-3xl leading-relaxed mb-10 font-sans font-normal">
+            VoxCoach AI provides high-fidelity speech feedback for corporate recruitment and university admissions. Analyze your speaking pace (WPM), detect vocal stalls, receive interactive transcript annotations, and generate executive STAR evaluations on demand.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 mb-16">
+            <a href="#simulatorWorkspace" class="liquid-gloss-gold-primary text-sm font-display font-black px-8 py-4 rounded-full flex items-center space-x-3 active:scale-95 cursor-pointer shadow-2xl">
+                <svg class="w-5 h-5 text-slate-950 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                </svg>
+                <span>Enter Simulator Workspace</span>
+            </a>
+            <a href="#featuresSection" class="liquid-gloss-gold-secondary text-sm font-display font-bold px-8 py-4 rounded-full flex items-center space-x-2 active:scale-95 cursor-pointer">
+                <span>Explore Diagnostic Features</span>
+            </a>
+        </div>
+
+        <div id="featuresSection" class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-4 text-left">
+            <div class="glassmorphic-card rounded-3xl p-6 flex flex-col justify-between hover:border-amber-400/50 transition-all duration-300 group">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center mb-5 text-amber-400 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-amber-200 mb-2">Live Voice & Spectrum Engine</h3>
+                    <p class="text-xs text-amber-100/70 leading-relaxed font-sans font-normal">
+                        Capture audio seamlessly with an animated gold spectrum waveform indicator and immediate transcript feedback.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-amber-500/20 text-[10px] font-sans font-bold text-amber-400 uppercase tracking-wider">
+                    Real-time Speech Input
+                </div>
+            </div>
+
+            <div class="glassmorphic-card rounded-3xl p-6 flex flex-col justify-between hover:border-amber-400/50 transition-all duration-300 group">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center mb-5 text-amber-400 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-amber-200 mb-2">Pace & Filler Words Ticker</h3>
+                    <p class="text-xs text-amber-100/70 leading-relaxed font-sans font-normal">
+                        Track your Words Per Minute (WPM) gauge target range (110–150 WPM) and automatically log filler word hits ("um", "uh", "like").
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-amber-500/20 text-[10px] font-sans font-bold text-amber-400 uppercase tracking-wider">
+                    Behavioral Metrics Meter
+                </div>
+            </div>
+
+            <div class="glassmorphic-card rounded-3xl p-6 flex flex-col justify-between hover:border-amber-400/50 transition-all duration-300 group">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center mb-5 text-amber-400 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-amber-200 mb-2">Interactive AI Evaluation Matrix</h3>
+                    <p class="text-xs text-amber-100/70 leading-relaxed font-sans font-normal">
+                        Get tailored STAR method recommendations, structural delivery breakdowns, and custom alternative vocabulary recommendations.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-amber-500/20 text-[10px] font-sans font-bold text-amber-400 uppercase tracking-wider">
+                    Comprehensive Feedback
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulatorWorkspace" class="pt-8 pb-16 relative z-10 border-t border-amber-500/20 bg-slate-950/80">
+        <div class="max-w-7xl w-full mx-auto px-6">
+            <div class="mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
+                <div>
+                    <h2 class="text-2xl font-display font-black text-amber-200 uppercase tracking-wide">Interactive Simulator Workspace</h2>
+                    <p class="text-xs text-amber-400/80 font-sans font-medium">US-Context Interview & Admissions Diagnostic Tool</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#f59e0b]"></span>
+                    <span class="text-xs text-amber-300 font-display font-bold uppercase tracking-wider">Engine Ready</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <section class="lg:col-span-7 flex flex-col space-y-6">
+                    <div class="glassmorphic-card rounded-3xl p-8 flex flex-col items-center justify-center text-center relative overflow-hidden min-h-[460px]">
+                        
+                        <div class="absolute top-6 left-6 right-6 flex flex-col sm:flex-row items-center justify-between gap-3 z-10 w-[calc(100%-3rem)]">
+                            <select id="trackSelector" class="w-full sm:w-auto bg-slate-900/90 border border-amber-500/30 rounded-full px-5 py-2.5 text-xs font-display font-bold text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all cursor-pointer shadow-lg shadow-black">
+                                <option value="General Corporate Interview" class="bg-slate-900 text-amber-100">US Corporate Recruitment Track</option>
+                                <option value="General College Admissions" class="bg-slate-900 text-amber-100">Elite US Admissions Track</option>
+                            </select>
+
+                            <button id="startSessionBtn" onclick="startSession()" class="liquid-gloss-gold-primary w-full sm:w-auto text-xs font-display font-extrabold px-6 py-2.5 rounded-full flex items-center justify-center space-x-2 active:scale-95 cursor-pointer">
+                                <svg class="w-4 h-4 text-slate-950 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                                </svg>
+                                <span>Start Simulator</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-16 mb-6 relative">
+                            <div id="avatarContainer" class="w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-500/40 flex items-center justify-center shadow-[inset_0_0_20px_rgba(245,158,11,0.2)] relative z-10 transition-all duration-300">
+                                <svg id="avatarIcon" class="w-10 h-10 text-amber-400/70 transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"></path>
+                                </svg>
+                            </div>
+                            <div id="avatarPulse" class="absolute inset-0 rounded-full bg-amber-500/20 scale-125 hidden opacity-0 transition-opacity duration-300"></div>
+                        </div>
+
+                        <div class="w-full max-w-xl mx-auto z-10 px-2">
+                            <p id="questionDisplay" class="text-amber-200/80 italic text-sm md:text-base leading-relaxed min-h-[64px] font-sans font-medium transition-colors">
+                                Select your preferred track configuration above and click <span class="font-bold text-amber-300">"Start Simulator"</span> to initialize the dynamic interview engine...
+                            </p>
+                            <div id="transcriptionFallback" class="mt-4 text-xs text-amber-100 bg-slate-900/90 border border-amber-500/30 backdrop-blur-md rounded-2xl p-4 min-h-[54px] hidden max-w-md mx-auto font-sans text-left overflow-y-auto shadow-inner shadow-black leading-relaxed"></div>
+                        </div>
+
+                        <div class="w-full mt-6 h-16 relative px-2">
+                            <canvas id="audioSpectrum" class="w-full h-full rounded-2xl bg-slate-900/60 border border-amber-500/30 shadow-inner"></canvas>
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span id="waveformPlaceholder" class="text-amber-500/50 text-xs font-sans uppercase tracking-widest font-bold">Audio Input Offline</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap items-center justify-center gap-4 w-full">
+                            <button id="recordBtn" disabled onclick="toggleRecording()" class="liquid-gloss-gold-secondary p-4 rounded-full disabled:opacity-30 transition-all duration-200 group relative active:scale-95 cursor-pointer" title="Toggle Voice Recording">
+                                <svg id="recordIcon" class="w-6 h-6 text-amber-400 group-hover:scale-105 transition-all" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                            <button id="nextQuestionBtn" disabled onclick="nextTurn()" class="liquid-gloss-gold-secondary disabled:opacity-30 text-xs font-display font-extrabold px-7 py-3.5 rounded-full flex items-center space-x-2 active:scale-95 cursor-pointer">
+                                <span>Next Question</span>
+                            </button>
+                            <button id="endSessionBtn" disabled onclick="endSession()" class="liquid-gloss-gold-secondary disabled:opacity-30 text-xs font-display font-extrabold px-7 py-3.5 rounded-full flex items-center space-x-2 active:scale-95 cursor-pointer">
+                                <span>Complete & Review Matrix</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lg:col-span-5 flex flex-col space-y-6">
+                    <div class="glassmorphic-card rounded-3xl p-8 flex flex-col h-full justify-between min-h-[460px]">
+                        <div>
+                            <h3 class="text-xs font-sans font-bold text-amber-400/80 uppercase tracking-wider border-b border-amber-500/20 pb-3 mb-6">Session Metrics Diagnostic</h3>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-slate-900/80 border border-amber-500/20 rounded-2xl p-4">
+                                    <span class="text-[10px] text-amber-400/70 font-sans uppercase font-bold tracking-wider block mb-1">Speaking Pace</span>
+                                    <div class="text-xl font-display font-black text-amber-200"><span id="wpmValue">0</span> <span class="text-xs font-normal text-amber-400/60">WPM</span></div>
+                                    <span class="text-[10px] text-slate-400 font-sans mt-1 block">Target: 110-150 WPM</span>
+                                </div>
+                                <div class="bg-slate-900/80 border border-amber-500/20 rounded-2xl p-4">
+                                    <span class="text-[10px] text-amber-400/70 font-sans uppercase font-bold tracking-wider block mb-1">Filler Words Detected</span>
+                                    <div class="text-xl font-display font-black text-amber-200" id="fillerCount">0</div>
+                                    <span class="text-[10px] text-slate-400 font-sans mt-1 block">Stalls logged</span>
+                                </div>
+                            </div>
+
+                            <div id="evaluationOutput" class="bg-slate-900/60 border border-amber-500/20 rounded-2xl p-5 min-h-[180px] text-xs text-amber-100/90 leading-relaxed font-sans whitespace-pre-line overflow-y-auto max-h-[220px]">
+                                <em>Complete session responses to trigger Groq AI diagnostic evaluation matrix...</em>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <div id="authModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-[150] flex items-center justify-center hidden p-4">
+        <div class="glassmorphic-card w-full max-w-md p-8 rounded-3xl border border-amber-500/30 shadow-2xl relative">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-amber-400/60 hover:text-amber-300 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="flex border-b border-amber-500/20 mb-6">
+                <button id="tabSignIn" onclick="switchAuthTab('signin')" class="w-1/2 py-3 font-display font-bold text-xs uppercase tracking-wider border-b-2 border-amber-400 text-amber-300 transition-all">
+                    Sign In
+                </button>
+                <button id="tabSignUp" onclick="switchAuthTab('signup')" class="w-1/2 py-3 font-display font-bold text-xs uppercase tracking-wider border-b-2 border-transparent text-amber-400/50 hover:text-amber-200 transition-all">
+                    Sign Up
+                </button>
+            </div>
+
+            <div id="authError" class="hidden mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-sans"></div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] text-amber-400/80 uppercase font-bold tracking-wider mb-1">Username</label>
+                    <input type="text" id="authUsername" required class="w-full bg-slate-900 border border-amber-500/20 rounded-xl px-4 py-3 text-xs text-amber-100 focus:outline-none focus:border-amber-400 transition-all" placeholder="Enter username">
+                </div>
+
+                <div id="emailFieldGroup" class="hidden">
+                    <label class="block text-[10px] text-amber-400/80 uppercase font-bold tracking-wider mb-1">Email Address (Optional)</label>
+                    <input type="email" id="authEmail" class="w-full bg-slate-900 border border-amber-500/20 rounded-xl px-4 py-3 text-xs text-amber-100 focus:outline-none focus:border-amber-400 transition-all" placeholder="name@example.com">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-amber-400/80 uppercase font-bold tracking-wider mb-1">Password</label>
+                    <input type="password" id="authPassword" required minlength="6" class="w-full bg-slate-900 border border-amber-500/20 rounded-xl px-4 py-3 text-xs text-amber-100 focus:outline-none focus:border-amber-400 transition-all" placeholder="••••••••">
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="liquid-gloss-gold-primary w-full py-3.5 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider transition-all mt-2">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="relative my-6 text-center">
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-amber-500/20"></div></div>
+                <span class="relative bg-slate-950 px-3 text-[10px] text-amber-400/60 uppercase font-bold tracking-widest">Or continue with</span>
+            </div>
+
+            <div id="googleSignInButtonContainer" class="w-full flex justify-center min-h-[44px]"></div>
+        </div>
+    </div>
+
+    <footer class="border-t border-amber-500/20 py-6 text-center text-xs text-amber-400/60 font-sans">
+        VoxCoach AI © 2026. Powered by Supabase Backend & Groq AI Engine.
+    </footer>
+
+    <script>
+        const GOOGLE_CLIENT_ID = "{{ google_client_id }}";
+        let currentAuthMode = 'signin';
+        let sessionHistory = [];
+        let activeTrack = 'General Corporate Interview';
+        let recognition = null;
+        let isRecording = false;
+        let finalTranscript = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => loadingScreen.style.display = 'none', 700);
+                }, 800);
+            }
+            checkAuthStatus();
+            setupSpeechRecognition();
+            initGoogleSignIn();
+        });
+
+        let googleSignInInitialized = false;
+        let googleButtonRendered = false;
+
+        function initGoogleSignIn() {
+            if (!GOOGLE_CLIENT_ID || typeof google === 'undefined' || !google.accounts) return false;
+            google.accounts.id.initialize({
+                client_id: GOOGLE_CLIENT_ID,
+                callback: handleGoogleCredentialResponse
+            });
+            googleSignInInitialized = true;
+            renderGoogleButton();
+            return true;
+        }
+
+        function renderGoogleButton() {
+            if (googleButtonRendered || !googleSignInInitialized) return;
+            const container = document.getElementById('googleSignInButtonContainer');
+            if (!container) return;
+            google.accounts.id.renderButton(container, {
+                theme: 'filled_black',
+                size: 'large',
+                shape: 'pill',
+                width: 300,
+                text: 'signin_with'
+            });
+            googleButtonRendered = true;
+        }
+
+        async function handleGoogleCredentialResponse(response) {
+            const errorDiv = document.getElementById('authError');
+            try {
+                const res = await fetch('/api/auth/google', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ credential: response.credential })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    renderAuthenticatedUser(data.user);
+                    closeAuthModal();
+                } else {
+                    if (errorDiv) {
+                        errorDiv.innerText = data.error || "Google sign-in failed.";
+                        errorDiv.classList.remove('hidden');
+                    } else {
+                        alert(data.error || "Google sign-in failed.");
+                    }
+                }
+            } catch (err) {
+                alert("Network error connecting to auth server.");
+            }
+        }
+
+        async function checkAuthStatus() {
+            try {
+                const res = await fetch('/api/auth/me');
+                const data = await res.json();
+                if (data.authenticated && data.user) {
+                    renderAuthenticatedUser(data.user);
+                } else {
+                    renderUnauthenticated();
+                }
+            } catch (err) {
+                console.error("Auth check failed:", err);
+            }
+        }
+
+        function renderAuthenticatedUser(user) {
+            document.getElementById('unauthNav').classList.add('hidden');
+            document.getElementById('userNav').classList.remove('hidden');
+            document.getElementById('navUsername').innerText = user.username || 'User';
+        }
+
+        function renderUnauthenticated() {
+            document.getElementById('unauthNav').classList.remove('hidden');
+            document.getElementById('userNav').classList.add('hidden');
+        }
+
+        function openAuthModal(mode = 'signin') {
+            document.getElementById('authModal').classList.remove('hidden');
+            switchAuthTab(mode);
+            if (!googleSignInInitialized) {
+                initGoogleSignIn();
+            } else {
+                renderGoogleButton();
+            }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authError').classList.add('hidden');
+        }
+
+        function switchAuthTab(mode) {
+            currentAuthMode = mode;
+            const tabSignIn = document.getElementById('tabSignIn');
+            const tabSignUp = document.getElementById('tabSignUp');
+            const emailGroup = document.getElementById('emailFieldGroup');
+            const submitBtn = document.getElementById('authSubmitBtn');
+
+            if (mode === 'signin') {
+                tabSignIn.className = "w-1/2 py-3 font-display font-bold text-xs uppercase tracking-wider border-b-2 border-amber-400 text-amber-300 transition-all";
+                tabSignUp.className = "w-1/2 py-3 font-display font-bold text-xs uppercase tracking-wider border-b-2 border-transparent text-amber-400/50 hover:text-amber-200 transition-all";
+                emailGroup.classList.add('hidden');
+                submitBtn.innerText = "Sign In";
+            } else {
+                tabSignUp.className = "w-1/2 py-3 font-display font-bold text-xs uppercase tracking-wider border-b-2 border-amber-400 text-amber-300 transition-all";
+                tabSignIn.className = "w-1/2 py-3 font-display font-bold text-xs uppercase tracking-wider border-b-2 border-transparent text-amber-400/50 hover:text-amber-200 transition-all";
+                emailGroup.classList.remove('hidden');
+                submitBtn.innerText = "Create Account";
+            }
+        }
+
+        async function handleAuthSubmit(event) {
+            event.preventDefault();
+            const username = document.getElementById('authUsername').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const email = document.getElementById('authEmail').value.trim();
+            const errorDiv = document.getElementById('authError');
+
+            errorDiv.classList.add('hidden');
+            const endpoint = currentAuthMode === 'signup' ? '/api/auth/signup' : '/api/auth/signin';
+            const payload = { username, password };
+            if (currentAuthMode === 'signup' && email) payload.email = email;
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    renderAuthenticatedUser(data.user);
+                    closeAuthModal();
+                } else {
+                    errorDiv.innerText = data.error || "Authentication failed.";
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorDiv.innerText = "Network error during authentication.";
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        async function handleSignOut() {
+            await fetch('/api/auth/signout', { method: 'POST' });
+            renderUnauthenticated();
+        }
+
+        // SIMULATOR LOGIC
+        async function startSession() {
+            activeTrack = document.getElementById('trackSelector').value;
+            const res = await fetch('/api/session/start', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ track: activeTrack })
+            });
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById('questionDisplay').innerText = data.current_question;
+                sessionHistory = data.history;
+                document.getElementById('recordBtn').removeAttribute('disabled');
+                document.getElementById('endSessionBtn').removeAttribute('disabled');
+            }
+        }
+
+        function setupSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+
+                recognition.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    finalTranscript = transcript;
+                    const fallback = document.getElementById('transcriptionFallback');
+                    fallback.classList.remove('hidden');
+                    fallback.innerText = finalTranscript;
+                    if (finalTranscript.trim()) {
+                        document.getElementById('nextQuestionBtn').removeAttribute('disabled');
+                    }
+                };
+            }
+        }
+
+        function toggleRecording() {
+            if (!recognition) return alert("Speech recognition not supported on this browser.");
+            if (!isRecording) {
+                recognition.start();
+                isRecording = true;
+                document.getElementById('waveformPlaceholder').innerText = "Live Audio Input Active...";
+            } else {
+                recognition.stop();
+                isRecording = false;
+                document.getElementById('waveformPlaceholder').innerText = "Audio Input Offline";
+            }
+        }
+
+        async function nextTurn() {
+            if (!finalTranscript.trim()) return;
+            const res = await fetch('/api/session/respond', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    transcript: finalTranscript,
+                    history: sessionHistory,
+                    track: activeTrack
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById('questionDisplay').innerText = data.next_question;
+                sessionHistory = data.history;
+                finalTranscript = '';
+                document.getElementById('transcriptionFallback').innerText = '';
+                document.getElementById('nextQuestionBtn').setAttribute('disabled', 'true');
+            }
+        }
+
+        async function endSession() {
+            const output = document.getElementById('evaluationOutput');
+            output.innerText = "Analyzing response history with Groq AI...";
+            const res = await fetch('/api/session/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ history: sessionHistory })
+            });
+            const data = await res.json();
+            if (data.success) {
+                output.innerText = data.analysis;
+            } else {
+                output.innerText = "Error generating evaluation breakdown.";
+            }
+        }
+    </script>
+</body>
+</html>
